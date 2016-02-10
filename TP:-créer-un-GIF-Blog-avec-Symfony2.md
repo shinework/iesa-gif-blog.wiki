@@ -7,7 +7,7 @@ Slides cours:
 ### 1 - Installer Symfony via Composer
 
 #### Composer
-Normalement vous devriez tous avoir un composer (installer en global ou en local composer.phar)
+Normalement vous devriez tous avoir un composer (installé en global ou en local composer.phar)
 
 **Référence slide**: slide 29 - jour 1
 
@@ -25,7 +25,7 @@ Pensez à changer le `my_project_name` par le nom du répertoire que vous voulez
 ```
 composer create-project symfony/framework-standard-edition my_project_name "~2.8.0"
 ```
-Lorsque que composer vous y invite ('Some parameters are missing. Please provide them"), renseignez les identifiants de votre base de donnée (`database_host`, `database_port` …), pour les autres paramètres (mailer_xxx, secret) vous pouvez laisser les valeurs par défaut.
+Lorsque que Composer vous y invite ('Some parameters are missing. Please provide them"), renseignez les identifiants de votre base de données (`database_host`, `database_port` …), pour les autres paramètres (mailer_xxx, secret) vous pouvez laisser les valeurs par défaut.
 
 Vous pouvez lancer un serveur Symfony (si vous n'avez pas déjà un serveur MAMP ou autre qui tourne) depuis la console (placez vous dans le répertoire de votre projet: le dossier `my_project_name` créé plus tôt):
 
