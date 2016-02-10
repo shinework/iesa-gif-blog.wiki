@@ -1,5 +1,3 @@
-# TP: créer un GIF Blog avec Symfony2
-
 Slides cours:
 
  - [Jour 1](shinework.io/iesa/cours-jour1.pdf)
