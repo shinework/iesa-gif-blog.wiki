@@ -116,6 +116,9 @@ Il est temps de créer un layout pour votre site (header / menu / …). Faites v
 
 Lisez [la documentation de Symfony concernant les assets](http://symfony.com/doc/current/best_practices/web-assets.html).
 
+
+> Le code source à cette étape: est disponible ici https://github.com/shinework/iesa-gif-blog
+
 ### 5 - Entités / Modèle de données
 
 #### Entités
@@ -178,6 +181,10 @@ Maintenant que vous avez des fixtures, vous pouvez compléter le code des action
  2. Passer l'entité post à votre vue; 
  3. Afficher le post dans votre template Twig `src/AppBundle/Resources/views/Blog/view.html.twig`
 
+
+
+> Le code source à cette étape: est disponible ici https://github.com/shinework/iesa-gif-blog/tree/step-2/src/AppBundle
+
 ### 7 - Ajouter la partie administration
 
 #### Authentification
@@ -202,8 +209,9 @@ Vous pouvez vous aider de ce guide [Comment créer un formulaire de login](http:
 Maintenant que votre espace est protégé, vous pouvez construire votre administration.
 
  - La page `/admin/list` doit afficher un tableau récapitulant tout les posts;
- - La page `/admin/add` doit afficher un formulaire de création de post pour cela crée un Form type `src/AppBundle/Form/ProposePostType.php` **(slide 72 - jour 3)**.
+ - La page `/admin/add` doit afficher un formulaire de création de post pour cela crée un Form type `src/AppBundle/Form/ProposePostType.php` **(slide 72 - jour 2)**.
 
+> Le code source à cette étape: est disponible ici https://github.com/shinework/iesa-gif-blog/tree/step-3
 
 ### 8 - Ajouter la suppression et la modification
 
@@ -212,5 +220,19 @@ Ajoutez les fonctionnalités suivantes à votre admin:
  - Supprimer un post depuis la liste des posts
  - Modifier un post existant
 
-### Bonus
-Ajouter la gestion des tags !
+### 9 - Ajouter la gestion des tags
+
+Ajouter la gestion des tags:
+
+ - Formulaire d'ajout de tag dans l'admin
+ - Modification des formulaires de post pour lier les tags
+ - Affichage des tags dans la vue des posts
+
+### 10 - Ajouter une pagination
+Pour l'instant, l'ensemble des gifs est affichée sur la page d'accueil, nous voulons éviter ça en mettant en place un système de pagination et afficher uniquement 6 gifs / page. 
+
+Le bundle https://github.com/KnpLabs/KnpPaginatorBundle permet de mettre rapidement en place une pagination (il en existe d'autres). 
+
+`composer require knplabs/knp-paginator-bundle`
+
+Ajoutez ce bundle et ajouter la pagination sur la page d'accueil en suivant la documentation du bundle.
