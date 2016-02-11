@@ -1,3 +1,5 @@
+# TP: créer un GIF Blog avec Symfony2
+
 Slides cours:
 
  - [Jour 1](shinework.io/iesa/cours-jour1.pdf)
@@ -7,7 +9,7 @@ Slides cours:
 ### 1 - Installer Symfony via Composer
 
 #### Composer
-Normalement vous devriez tous avoir un composer (installé en global ou en local composer.phar)
+Normalement vous devriez tous avoir un [composer](https://getcomposer.org/) (installer en global ou en local composer.phar)
 
 **Référence slide**: slide 29 - jour 1
 
@@ -25,9 +27,9 @@ Pensez à changer le `my_project_name` par le nom du répertoire que vous voulez
 ```
 composer create-project symfony/framework-standard-edition my_project_name "~2.8.0"
 ```
-Lorsque que Composer vous y invite ('Some parameters are missing. Please provide them"), renseignez les identifiants de votre base de données (`database_host`, `database_port` …), pour les autres paramètres (mailer_xxx, secret) vous pouvez laisser les valeurs par défaut.
+Lorsque que Composer vous y invite (`'Some parameters are missing. Please provide them"`), renseignez les identifiants de votre base de données (`database_host`, `database_port` …), pour les autres paramètres (mailer_xxx, secret) vous pouvez laisser les valeurs par défaut.
 
-Vous pouvez lancer un serveur Symfony (si vous n'avez pas déjà un serveur MAMP ou autre qui tourne) depuis la console (placez vous dans le répertoire de votre projet: le dossier `my_project_name` créé plus tôt):
+Vous pouvez lancer un serveur Symfony (si vous n'avez pas déjà un serveur MAMP/WAMP ou autre qui tourne) depuis la console (placez vous dans le répertoire de votre projet: le dossier `my_project_name` créé plus tôt):
 
 ```
 php app/console server:run
@@ -36,11 +38,11 @@ php app/console server:run
 
 **Attention**: cette commande est bloquante, vous devez ouvrir une autre console pour pouvoir taper des commandes.
 
-Vous avez maintenant un site tournant avec Symfony à l'adresse http://127.0.0.1:8000 et tomber sur la page d'accueil "Welcome to Symfony"
+Vous avez maintenant un site tournant avec Symfony à l'adresse http://127.0.0.1:8000 qui affiche la page d'accueil "Welcome to Symfony".
 
 ### 2 - Nettoyer le projet
 
-Lorsque l'on installe Symfony du code inutile (dans notre cas) est généré, commencez par supprimer:
+Lorsqu'on installe Symfony du code inutile (dans notre cas) est généré, commencez par supprimer:
 
  - les fichiers `UPGRADE.md, UPGRADE-2.2.md, UPGRADE-2.3.md, UPGRADE-2.4.md, UPGRADE-2.8.md`
  - le dossier `src/AppBundle/Tests`
@@ -54,26 +56,25 @@ Lorsque l'on installe Symfony du code inutile (dans notre cas) est généré, co
 
 Nous voulons créer un blog disposant de plusieurs pages:
 
-**Page public**
+**Pages public**
 
 Page d'accueil 
 `/` 
->Liste les posts (contenant un titre et un lien de GIF), cette page dispose d'une pagination et afficher uniquement 20 GIF par page.
+>Liste les posts (contenant un titre et un lien de GIF), cette page dispose d'une pagination et affiche uniquement 20 GIF par page.
 
-**Page post**
-
+Page post
 `/view/{idPost}` 
 >Affiche le post dont l'id est passé par l'url
 
-**Pages admin (protégé par identification passe)**
+**Pages admin (protégé par identification)**
  
 Ajout de post 
 `/admin/list` 
-> Page permettant l'ajout d'un post.
+> Page permettant à l'admin l'ajout d'un post.
 
 Liste des posts  
 `/admin/add`
->Page listant tout les posts du site et permettant des les supprimer.
+>Page listant tout les posts du site et permettant des les supprimer/modifier.
 
 Renommez le `DefaultController.php` en `BlogController.php`, n'oubliez pas de renommer le nom de la classe également. Le contrôleur contient déjà la page d'accueil. Il faut ajouter l'action qui se charge d'afficher un post soit `viewAction()` avec pour route `/view/{idPost}` . Faites les modifications nécessaires (pensez à créer le template associé).
 
@@ -85,12 +86,12 @@ php app/console generate:controller
 
 [Documentation de la commande](http://symfony.com/doc/current/bundles/SensioGeneratorBundle/commands/generate_controller.html)
 
-Ce contrôleur dispose de deux actions `addAction` et `listAction` (à indiquer lorsque la commande vous le demande) correspondant au deux pages indiquées plus haut. Lorsque la commande vous demande le noms des routes utiliser comme route `/admin/add` et  `/admin/list`.
+Ce nouveau contrôleur dispose de deux actions `addAction` et `listAction` (à indiquer lorsque la commande vous le demande) correspondant au deux pages indiquées plus haut. Lorsque la commande vous demande le nom des routes, utilisez comme route `/admin/add` et  `/admin/list`.
 
 La commande va automatique créer les fichiers de templates associés:
 
- - src/AppBundle/Resources/views/Admin/add.html.twig
- - src/AppBundle/Resources/views/Admin/list.html.twig
+ - `src/AppBundle/Resources/views/Admin/add.html.twig`
+ - `src/AppBundle/Resources/views/Admin/list.html.twig`
 
 Vouas avez maintenant trois pages actives:
 
@@ -103,8 +104,7 @@ Changer le template de la page d'accueil pour qu'il pointe vers votre propre tem
 
 Documentation: [Créer sa première page sur Symfony](http://symfony.com/doc/2.8/book/page_creation.html)
 
-Code à cette étape:
-[https://github.com/shinework/iesa-gif-blog](https://github.com/shinework/iesa-gif-blog)
+> Une correction est disponible à cette étape
 
 ### 4 - Un peu de design
 
@@ -113,6 +113,8 @@ Code à cette étape:
 Il est temps de créer un layout pour votre site (header / menu / …). Faites vous plaisir :)
 
 > Tips: utilisez des feuilles de styles dans le fichier `app/Resources/views/base.html.twig`  avec [Bootstrap](http://getbootstrap.com) par exemple. Il existe également des thèmes Bootstrap [sur ce site](https://bootswatch.com/).
+
+Lisez [la documentation de Symfony concernant les assets](http://symfony.com/doc/current/best_practices/web-assets.html).
 
 ### 5 - Entités / Modèle de données
 
@@ -135,13 +137,13 @@ Vous devez avoir des paramètres de connexion valides dans votre fichier `app/co
 #### Fixtures
 **Référence slide Doctrine:** slide 29 - jour 2
 
-Ajouter des fixtures (données de test) à votre projet grâce au bundle [DoctrineFixturesBundle](http://symfony.com/doc/current/bundles/DoctrineFixturesBundle/index.html).
+Ajouter des fixtures (données de test) à votre projet grâce au bundle [DoctrineFixturesBundle](http://symfony.com/doc/current/bundles/DoctrineFixturesBundle/index.html) (comme nous l'avons fait dans le cours).
 
-Vous pouvez faire appel à [l'API du Giphy](https://github.com/Giphy/GiphyAPI) pour récupérer des gifs animées. Voici un exemple de requête de l'API Giphy:
+Vous pouvez faire appel à [l'API du Giphy](https://github.com/Giphy/GiphyAPI) pour récupérer des gifs animées. Voici un exemple d'appel à l'API [Giphy](http://giphy.com/):
 
 http://api.giphy.com/v1/gifs/search?q=funny+cat&api_key=dc6zaTOxFJmzC
 
-Pour interroger l'API, vous pouvez utiliser [la librairie Guzzle](https://github.com/guzzle/guzzle) en l'installant avec Composer. 
+Pour interroger l'API, vous pouvez utiliser [la librairie Guzzle](https://github.com/guzzle/guzzle) en l'installant avec Composer (toujours). 
 
 `composer require guzzlehttp/guzzle 6.1.1`
 
@@ -156,7 +158,7 @@ Pour utiliser la version 6 il faut au minimum php `5.5.0`, mettez à jour la ver
     },
 ```
 
-[Ensuite lisez la doc](http://docs.guzzlephp.org/en/latest/) de Guzzle pour savoir comment l'utiliser.
+[Ensuite lisez la doc](http://docs.guzzlephp.org/en/latest/) de Guzzle pour savoir comment l'utiliser. N'hésitez pas à demander un peu d'aide au prof pour cette partie :)
 
 > Tips: vous devez utiliser la fonction php [json_decode](http://php.net/manual/fr/function.json-decode.php) pour passer le résultat de l'API json en array php
 
@@ -189,9 +191,9 @@ Créer un utilisateur de type `in_memory` pour vous connecter à votre admin (**
 
 Vous devez créer 3 nouvelles actions dans votre contrôleur Admin:
 
- - loginAction
- - loginCheckAction
- - logoutAction
+ - `loginAction()`
+ - `loginCheckAction()`
+ - `logoutAction()`
 
 Vous pouvez vous aider de ce guide [Comment créer un formulaire de login](http://symfony.com/doc/current/cookbook/security/form_login_setup.html) pour créer le formulaire de login.
 
